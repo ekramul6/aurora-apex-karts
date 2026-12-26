@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aurora Apex Karts — a neon three-lap kart racer against seven rival drivers.">
+  <title>Aurora Apex Karts</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%81%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #07051d;
+    }
+
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(45, 226, 190, 0.20), transparent 34rem),
+        radial-gradient(circle at 84% 8%, rgba(255, 77, 210, 0.18), transparent 30rem),
+        linear-gradient(180deg, #0b0730 0%, #07051d 58%, #12072e 100%);
+    }
+
+    #game {
+      position: fixed;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* A concise live region for assistive technology; the race itself is drawn on canvas. */
+    #status {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    noscript {
+      position: fixed;
+      inset: auto 1rem 1rem;
+      padding: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 1rem;
+      color: #fff;
+      background: rgba(10, 8, 38, 0.92);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <canvas
+    id="game"
+    aria-label="Aurora Apex Karts. Race three laps against seven rivals. Use W A S D or arrow keys to drive, Space to use an item, R to restart, P to pause, and M to mute. Mouse hold accelerates and mouse position steers."
+  ></canvas>
+  <p id="status" role="status" aria-live="polite">Aurora Apex Karts loading.</p>
+  <noscript>Aurora Apex Karts needs JavaScript enabled to race.</noscript>
+  <script src="./src/main.js" defer></script>
+</body>
+</html>
